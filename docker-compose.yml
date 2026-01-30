@@ -1,0 +1,21 @@
+services:
+  wecom-bridge:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # WeCom callback crypto
+      WECOM_TOKEN: "${WECOM_TOKEN}"
+      WECOM_ENCODING_AES_KEY: "${WECOM_ENCODING_AES_KEY}"
+      WECOM_CORP_ID: "${WECOM_CORP_ID}"
+
+      # Clawdbot gateway websocket
+      GATEWAY_WS_URL: "${GATEWAY_WS_URL}"
+      GATEWAY_TOKEN: "${GATEWAY_TOKEN}"
+
+      # Routing
+      SESSION_PREFIX: "wecom:dm:"
+      SESSION_FALLBACK: "main"
+      REQUIRE_MENTION: "false"
+      MENTION_TEXT: "@clawd"
